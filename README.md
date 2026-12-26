@@ -1,6 +1,5 @@
 # whatsapp-crm-gateway
 
-[![CI](https://github.com/azhar-py/whatsapp-crm-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/azhar-py/whatsapp-crm-gateway/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Connect WhatsApp to any CRM.** Run the gateway on your own server, link your phone with a QR

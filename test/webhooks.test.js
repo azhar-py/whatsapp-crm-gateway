@@ -45,7 +45,7 @@ test('retries server errors, gives up on client errors', async (t) => {
   const broken = await receiver(t, [400]);
   const hook = new WebhookDispatcher({ url: broken.url, secret, retryBaseMs: 1 });
   const failures = [];
-  hook.on('failed', (e, error) => failures.push(error.message));
+  hook.on('failed', (_event, error) => failures.push(error.message));
   assert.equal(await hook.deliver(event), false);
   assert.equal(broken.requests.length, 1);
   assert.match(failures[0], /400/);
