@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="Your CRM sends REST calls to whatsapp-crm-gateway, which talks to WhatsApp. Customer messages come back to the CRM as signed webhooks." font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b7a4b"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2457c5"/></marker>
+  </defs>
+  <rect width="1200" height="520" rx="20" fill="#f6f8f7"/>
+  <text x="600" y="58" text-anchor="middle" font-size="28" font-weight="700" fill="#14231c">Connect WhatsApp to any CRM</text>
+
+  <g fill="#fff" stroke="#cfd9d4" stroke-width="2">
+    <rect x="40" y="110" width="250" height="280" rx="14"/>
+    <rect x="910" y="110" width="250" height="280" rx="14"/>
+  </g>
+  <rect x="475" y="110" width="250" height="280" rx="14" fill="#0f3d2a"/>
+
+  <g text-anchor="middle">
+    <text x="165" y="152" font-size="22" font-weight="700" fill="#14231c">Your CRM</text>
+    <text x="600" y="152" font-size="21" font-weight="700" fill="#fff">Gateway</text>
+    <text x="600" y="176" font-size="14" fill="#b9d8c9">on your own server</text>
+    <text x="1035" y="152" font-size="22" font-weight="700" fill="#14231c">WhatsApp</text>
+  </g>
+  <g font-size="17" fill="#3b4a43">
+    <text x="66" y="205">Contacts and deals</text>
+    <text x="66" y="240">Support tickets</text>
+    <text x="66" y="275">Order updates</text>
+    <text x="66" y="310">PHP, Python, Node.js,</text>
+    <text x="66" y="334">or any HTTP client</text>
+    <text x="936" y="205">Your linked phone</text>
+    <text x="936" y="240">Customer chats</text>
+    <text x="936" y="275">Photos and documents</text>
+    <text x="936" y="310">Sent, delivered, read</text>
+  </g>
+  <g font-size="17" fill="#fff">
+    <text x="501" y="220">REST API</text>
+    <text x="501" y="255">Signed webhooks</text>
+    <text x="501" y="290">Automatic retries</text>
+    <text x="501" y="325">Automatic reconnect</text>
+  </g>
+
+  <g fill="none" stroke-width="3">
+    <path d="M294 200H469" stroke="#0b7a4b" marker-end="url(#g)"/>
+    <path d="M729 200H904" stroke="#0b7a4b" marker-end="url(#g)"/>
+    <path d="M906 310H731" stroke="#2457c5" marker-end="url(#b)"/>
+    <path d="M471 310H296" stroke="#2457c5" marker-end="url(#b)"/>
+  </g>
+  <g text-anchor="middle" font-size="15" font-weight="600">
+    <text x="382" y="186" fill="#0b7a4b">POST /messages</text>
+    <text x="817" y="186" fill="#0b7a4b">Message sent</text>
+    <text x="817" y="336" fill="#2457c5">Customer replies</text>
+    <text x="382" y="336" fill="#2457c5">message.received</text>
+  </g>
+  <g font-size="17" fill="#3b4a43">
+    <path d="M270 455H310" stroke="#0b7a4b" stroke-width="4"/><text x="322" y="461">CRM to customer (REST)</text>
+    <path d="M640 455H680" stroke="#2457c5" stroke-width="4"/><text x="692" y="461">Customer to CRM (webhook)</text>
+  </g>
+</svg>

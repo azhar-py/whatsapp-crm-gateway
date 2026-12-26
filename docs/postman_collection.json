@@ -1,0 +1,386 @@
+{
+  "info": {
+    "name": "WhatsApp CRM Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Send and receive WhatsApp messages from any CRM.\n\nBefore you start, open the collection's **Variables** tab and set:\n\n- `baseUrl`: where the gateway runs\n- `apiKey`: the `API_KEY` from your `.env`\n- `phone`: a number you own, with country code\n\nSend requests deliver real WhatsApp messages.\n\nhttps://github.com/azhar-py/whatsapp-crm-gateway"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    },
+    {
+      "key": "phone",
+      "value": ""
+    },
+    {
+      "key": "messageId",
+      "value": ""
+    },
+    {
+      "key": "webhookUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "webhookSecret",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Connection",
+      "item": [
+        {
+          "name": "Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "description": "Checks that the gateway process is running. No key needed.",
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "description": "Shows whether a phone is linked: `stopped`, `connecting`, `awaiting_scan` or `ready`. No key needed.",
+            "url": {
+              "raw": "{{baseUrl}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status"
+              ]
+            },
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Get QR code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "description": "Returns the raw QR text as JSON. To scan it, open `/qr` in a browser instead and enter the API key as the password.",
+            "url": {
+              "raw": "{{baseUrl}}/qr",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "qr"
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Send text",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const { id } = pm.response.json();",
+                  "pm.test('Returns a message id', () => pm.expect(id).to.be.a('string'));",
+                  "pm.collectionVariables.set('messageId', id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "description": "Sends a real message to `{{phone}}` and saves its id as `messageId`.",
+            "url": {
+              "raw": "{{baseUrl}}/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages"
+              ]
+            },
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"{{phone}}\",\n  \"message\": \"Hello from the CRM\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send file",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const { id } = pm.response.json();",
+                  "pm.test('Returns a message id', () => pm.expect(id).to.be.a('string'));",
+                  "pm.collectionVariables.set('messageId', id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "description": "Sends a real file to `{{phone}}`. `data` is base64 without a `data:` prefix. The sample is a 1x1 PNG.",
+            "url": {
+              "raw": "{{baseUrl}}/messages/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "media"
+              ]
+            },
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"{{phone}}\",\n  \"data\": \"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==\",\n  \"mimetype\": \"image/png\",\n  \"filename\": \"sample.png\",\n  \"caption\": \"Sample image\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Download received file",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "description": "Returns the file as base64. Set `messageId` to the `data.messageId` of a `message.received` webhook where `hasMedia` is true.",
+            "url": {
+              "raw": "{{baseUrl}}/messages/{{messageId}}/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "{{messageId}}",
+                "media"
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test your webhook receiver",
+      "description": "Sends your CRM the same signed request the gateway would. Set `webhookUrl` and `webhookSecret` first. No WhatsApp message is involved.",
+      "item": [
+        {
+          "name": "Simulate message.received",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = JSON.stringify({",
+                  "  id: pm.variables.replaceIn('{{$guid}}'),",
+                  "  event: 'message.received',",
+                  "  timestamp: new Date().toISOString(),",
+                  "  data: {",
+                  "    messageId: 'false_923001234567@c.us_TEST',",
+                  "    from: '923001234567@c.us',",
+                  "    to: '14155550100@c.us',",
+                  "    author: null,",
+                  "    phone: '+923001234567',",
+                  "    name: 'Test Customer',",
+                  "    isGroup: false,",
+                  "    type: 'chat',",
+                  "    body: 'Is this still available?',",
+                  "    hasMedia: false,",
+                  "    sentAt: Math.floor(Date.now() / 1000),",
+                  "  },",
+                  "});",
+                  "const timestamp = String(Math.floor(Date.now() / 1000));",
+                  "const secret = pm.variables.get('webhookSecret');",
+                  "const signature = 'sha256=' + require('crypto-js').HmacSHA256(timestamp + '.' + body, secret).toString();",
+                  "pm.request.body.update({ mode: 'raw', raw: body });",
+                  "pm.request.headers.upsert({ key: 'x-webhook-id', value: JSON.parse(body).id });",
+                  "pm.request.headers.upsert({ key: 'x-webhook-timestamp', value: timestamp });",
+                  "pm.request.headers.upsert({ key: 'x-webhook-signature', value: signature });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Receiver accepted the event (2xx)', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "The body and signature are created by the pre-request script.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{webhookUrl}}",
+              "host": [
+                "{{webhookUrl}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Danger zone",
+      "description": "Kept last and separate so it is not run by accident.",
+      "item": [
+        {
+          "name": "Unlink phone",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "description": "Unlinks the phone and deletes the saved session. You must scan a new QR code afterwards.",
+            "url": {
+              "raw": "{{baseUrl}}/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    }
+  ]
+}
